@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.shadow-tooltip 组件文档 — drop-shadow vs box-shadow</title>
+  <link rel="stylesheet" href="shadow-tooltip.css">
+</head>
+<body>
+
+  <h1 class="page-title">.shadow-tooltip 组件</h1>
+  <p class="page-subtitle">
+    使用 <code>filter: drop-shadow()</code> 实现贴合不规则形状的阴影效果
+  </p>
+
+  <!-- ==========================================
+       第一节：基本用法
+       ========================================== -->
+  <section class="demo-section">
+    <h2>1. 基本用法</h2>
+    <p class="desc">
+      为元素添加 class <code>.shadow-tooltip</code> 即可获得带箭头的提示框及自然阴影。
+      阴影会沿元素整体轮廓（包括伪元素箭头）投射，而非仅作用于矩形边界。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="shadow-tooltip">
+          这是一个使用 drop-shadow 的提示框
+        </div>
+        <span class="label">.shadow-tooltip</span>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="comment">&lt;!-- HTML --&gt;</span>
+&lt;<span class="keyword">div</span> <span class="property">class</span>=<span class="value">"shadow-tooltip"</span>&gt;
+  这是一个使用 drop-shadow 的提示框
+&lt;/<span class="keyword">div</span>&gt;
+
+<span class="comment">/* CSS 核心样式 */</span>
+<span class="selector">.shadow-tooltip</span> {
+  <span class="property">filter</span>: <span class="value">drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))</span>;
+}
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第二节：箭头方向变体
+       ========================================== -->
+  <section class="demo-section">
+    <h2>2. 箭头方向</h2>
+    <p class="desc">
+      通过修饰类改变箭头朝向。无论箭头在哪个方向，阴影都会自然地沿箭头轮廓延伸，
+      不会出现 box-shadow 中箭头"脱离"阴影的问题。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="shadow-tooltip">
+          箭头朝下（默认）
+        </div>
+        <span class="label">.shadow-tooltip</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--top">
+          箭头朝上
+        </div>
+        <span class="label">.shadow-tooltip--top</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--left">
+          箭头朝左
+        </div>
+        <span class="label">.shadow-tooltip--left</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--right">
+          箭头朝右
+        </div>
+        <span class="label">.shadow-tooltip--right</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第三节：颜色变体
+       ========================================== -->
+  <section class="demo-section">
+    <h2>3. 颜色变体</h2>
+    <p class="desc">
+      彩色变体使用与背景色同色系的半透明阴影，视觉上更加协调。
+      这是 drop-shadow 的典型应用场景——阴影颜色可随内容变化。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="shadow-tooltip">默认</div>
+        <span class="label">default</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--primary">主要操作</div>
+        <span class="label">.shadow-tooltip--primary</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--success">操作成功</div>
+        <span class="label">.shadow-tooltip--success</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--warning">请注意</div>
+        <span class="label">.shadow-tooltip--warning</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--danger">危险操作</div>
+        <span class="label">.shadow-tooltip--danger</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第四节：多层阴影
+       ========================================== -->
+  <section class="demo-section">
+    <h2>4. 多层阴影叠加</h2>
+    <p class="desc">
+      可以叠加多个 <code>drop-shadow()</code> 实现层次感更强的阴影效果。
+      每一层阴影都会贴合元素的不规则轮廓。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="shadow-tooltip">
+          单层阴影
+        </div>
+        <span class="label">single drop-shadow</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip shadow-tooltip--layered">
+          多层阴影叠加
+        </div>
+        <span class="label">.shadow-tooltip--layered</span>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="comment">/* 多层 drop-shadow 叠加 */</span>
+<span class="selector">.shadow-tooltip--layered</span> {
+  <span class="property">filter</span>:
+    <span class="value">drop-shadow(0 2px 4px rgba(0,0,0,0.1))</span>
+    <span class="value">drop-shadow(0 8px 16px rgba(0,0,0,0.08))</span>
+    <span class="value">drop-shadow(0 16px 32px rgba(0,0,0,0.05))</span>;
+}
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第五节：drop-shadow vs box-shadow 对比
+       ========================================== -->
+  <section class="demo-section">
+    <h2>5. drop-shadow vs box-shadow 对比</h2>
+    <p class="desc">
+      下面的对比清晰展示了两者的核心区别：box-shadow 只作用于元素的矩形边框，
+      箭头伪元素不会有阴影；而 drop-shadow 沿整个元素视觉轮廓投射，箭头也包含在阴影中。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="box-shadow-demo">
+          使用 box-shadow
+        </div>
+        <span class="label">box-shadow（箭头无阴影）</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-tooltip">
+          使用 drop-shadow
+        </div>
+        <span class="label">drop-shadow（箭头有阴影）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第六节：SVG 不规则形状演示
+       ========================================== -->
+  <section class="demo-section">
+    <h2>6. SVG 不规则形状演示</h2>
+    <p class="desc">
+      drop-shadow 的真正威力在于对 SVG 等不规则元素的阴影支持。
+      阴影完全贴合图形轮廓，而非包裹在一个矩形内。
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="shadow-shape">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5"
+                     fill="#4361ee" />
+          </svg>
+        </div>
+        <span class="label">六边形 + drop-shadow</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-shape">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35"
+                     fill="#ff9f1c" />
+          </svg>
+        </div>
+        <span class="label">五角星 + drop-shadow</span>
+      </div>
+      <div class="demo-item">
+        <div class="shadow-shape">
+          <svg width="120" height="100" viewBox="0 0 120 100">
+            <path d="M10,50 Q10,10 50,10 L90,10 Q110,10 110,30 L110,60 Q110,80 90,80 L60,80 L40,95 L45,80 L30,80 Q10,80 10,60 Z"
+                  fill="#2ec4b6" />
+          </svg>
+        </div>
+        <span class="label">聊天气泡 + drop-shadow</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第七节：详细对比表
+       ========================================== -->
+  <section class="demo-section">
+    <h2>7. 属性对比详解</h2>
+    <p class="desc">
+      <code>filter: drop-shadow()</code> 和 <code>box-shadow</code> 在行为和性能上有明显差异，
+      选择时需要根据场景权衡。
+    </p>
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+      <thead>
+        <tr style="background:#1a1a2e; color:#fff;">
+          <th style="padding:12px 16px; text-align:left; border-radius:8px 0 0 0;">特性</th>
+          <th style="padding:12px 16px; text-align:left;">box-shadow</th>
+          <th style="padding:12px 16px; text-align:left; border-radius:0 8px 0 0;">filter: drop-shadow()</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>阴影形状</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">始终为矩形（基于 border-box）</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">贴合元素视觉轮廓（含透明区域外的 alpha 通道）</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>伪元素 / 子元素</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">不跟随伪元素形状</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">跟随所有可见子元素和伪元素的轮廓</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>inset 内阴影</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">支持 <code>inset</code> 关键字</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">不支持内阴影</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>扩展半径（spread）</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">第四个参数支持 spread radius</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">不支持 spread radius</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>多层叠加</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">逗号分隔多个阴影</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">链式调用多个 drop-shadow()</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>GPU 加速</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">部分浏览器支持</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">通常由 GPU 处理，性能更好</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>SVG 支持</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">不适用于 SVG 元素</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">完美适配 SVG 不规则形状</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;"><strong>动画性能</strong></td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">可动画，但可能触发重绘</td>
+          <td style="padding:12px 16px; border-bottom:1px solid #eee;">可动画，GPU 合成层处理更流畅</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:12px 16px;"><strong>适用场景</strong></td>
+          <td style="padding:12px 16px;">规则矩形元素、内阴影需求</td>
+          <td style="padding:12px 16px;">带箭头提示框、SVG 图形、不规则 UI 元素</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==========================================
+       第八节：最佳实践
+       ========================================== -->
+  <section class="demo-section">
+    <h2>8. 最佳实践</h2>
+
+    <div style="background:#fff; border-radius:12px; padding:24px; margin-bottom:20px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.06));">
+      <h3 style="font-size:16px; margin-bottom:12px;">&#10003; 何时使用 drop-shadow</h3>
+      <ul style="padding-left:20px; line-height:2; font-size:14px; color:#555;">
+        <li>带箭头或三角指示器的提示框、弹出菜单</li>
+        <li>SVG 图标或图形的阴影效果</li>
+        <li>clip-path 裁剪后的不规则元素</li>
+        <li>需要阴影贴合 alpha 通道轮廓的场景</li>
+        <li>需要 GPU 加速的动画阴影</li>
+      </ul>
+    </div>
+
+    <div style="background:#fff; border-radius:12px; padding:24px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.06));">
+      <h3 style="font-size:16px; margin-bottom:12px;">&#10007; 何时使用 box-shadow</h3>
+      <ul style="padding-left:20px; line-height:2; font-size:14px; color:#555;">
+        <li>规则矩形卡片、按钮等标准 UI 元素</li>
+        <li>需要 <code>inset</code> 内阴影效果</li>
+        <li>需要 spread radius 扩展阴影范围</li>
+        <li>需要精确控制矩形四边阴影偏移</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       第九节：完整代码参考
+       ========================================== -->
+  <section class="demo-section">
+    <h2>9. 完整代码参考</h2>
+    <p class="desc">
+      以下是最小可用示例，复制即可在项目中使用。
+    </p>
+
+    <div class="code-block">
+<span class="comment">&lt;!-- HTML 结构 --&gt;</span>
+&lt;<span class="keyword">div</span> <span class="property">class</span>=<span class="value">"shadow-tooltip"</span>&gt;
+  提示内容
+&lt;/<span class="keyword">div</span>&gt;
+
+<span class="comment">&lt;!-- 带方向修饰 --&gt;</span>
+&lt;<span class="keyword">div</span> <span class="property">class</span>=<span class="value">"shadow-tooltip shadow-tooltip--top"</span>&gt;
+  箭头朝上的提示
+&lt;/<span class="keyword">div</span>&gt;
+
+<span class="comment">&lt;!-- 带颜色变体 --&gt;</span>
+&lt;<span class="keyword">div</span> <span class="property">class</span>=<span class="value">"shadow-tooltip shadow-tooltip--primary"</span>&gt;
+  主要操作提示
+&lt;/<span class="keyword">div</span>&gt;
+    </div>
+
+    <div class="code-block">
+<span class="comment">/* 核心 CSS */</span>
+<span class="selector">.shadow-tooltip</span> {
+  <span class="property">position</span>: <span class="value">relative</span>;
+  <span class="property">display</span>: <span class="value">inline-block</span>;
+  <span class="property">padding</span>: <span class="value">12px 20px</span>;
+  <span class="property">background</span>: <span class="value">#ffffff</span>;
+  <span class="property">border-radius</span>: <span class="value">8px</span>;
+  <span class="property">filter</span>: <span class="value">drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))</span>;
+}
+
+<span class="comment">/* 箭头伪元素 */</span>
+<span class="selector">.shadow-tooltip::after</span> {
+  <span class="property">content</span>: <span class="value">""</span>;
+  <span class="property">position</span>: <span class="value">absolute</span>;
+  <span class="property">bottom</span>: <span class="value">-8px</span>;
+  <span class="property">left</span>: <span class="value">50%</span>;
+  <span class="property">transform</span>: <span class="value">translateX(-50%)</span>;
+  <span class="property">border-left</span>: <span class="value">8px solid transparent</span>;
+  <span class="property">border-right</span>: <span class="value">8px solid transparent</span>;
+  <span class="property">border-top</span>: <span class="value">8px solid #ffffff</span>;
+}
+    </div>
+  </section>
+
+</body>
+</html>
