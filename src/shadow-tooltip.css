@@ -1,0 +1,109 @@
+/* =========================================================================
+   shadow-tooltip.css
+   A tooltip component whose shadow traces the *irregular* silhouette of the
+   bubble + arrow, using `filter: drop-shadow()` instead of `box-shadow`.
+
+   Why drop-shadow?
+   - `box-shadow` is cast from the element's rectangular border-box, so the
+     little triangular arrow gets no shadow and the bubble's shadow draws a
+     straight line across the arrow's base.
+   - `filter: drop-shadow()` is cast from the rendered *alpha* shape of the
+     element and its descendants/pseudo-elements, so the arrow is included
+     and the shadow follows the real outline.
+   ========================================================================= */
+
+/* ---- Configurable design tokens ---------------------------------------- */
+.shadow-tooltip {
+  --st-bg: #1f2933;          /* bubble background                          */
+  --st-color: #ffffff;       /* bubble text color                          */
+  --st-radius: 8px;          /* bubble corner radius                       */
+  --st-arrow: 8px;           /* arrow half-size (triangle leg)             */
+  --st-gap: 10px;            /* distance between trigger and bubble        */
+  --st-shadow-color: rgba(0, 0, 0, 0.35);
+
+  /* The single source of truth for the shadow's offset/blur.
+     Used by BOTH the drop-shadow and the box-shadow demo variant so the
+     two can be compared fairly. */
+  --st-shadow-offset-x: 0px;
+  --st-shadow-offset-y: 4px;
+  --st-shadow-blur: 6px;
+
+  position: relative;
+  display: inline-block;
+}
+
+/* ---- The trigger ------------------------------------------------------- */
+.shadow-tooltip__trigger {
+  cursor: help;
+  border-bottom: 1px dotted currentColor;
+}
+
+/* ---- The bubble (the part that gets the shadow) ------------------------ */
+.shadow-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + var(--st-gap));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  min-width: max-content;
+  max-width: 260px;
+  padding: 8px 12px;
+
+  background: var(--st-bg);
+  color: var(--st-color);
+  border-radius: var(--st-radius);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+
+  /* THE KEY LINE.
+     drop-shadow follows the alpha channel of this element AND its ::after
+     arrow, so the whole tooltip silhouette (bubble + arrow) is shadowed. */
+  filter: drop-shadow(
+    var(--st-shadow-offset-x) var(--st-shadow-offset-y) var(--st-shadow-blur)
+      var(--st-shadow-color)
+  );
+
+  /* hidden until shown */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform-origin: bottom center;
+}
+
+/* The arrow: a CSS triangle drawn with borders as a pseudo-element.
+   Because it is a child of the bubble, drop-shadow includes it for free. */
+.shadow-tooltip__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border: var(--st-arrow) solid transparent;
+  border-top-color: var(--st-bg); /* points downward, matches bubble */
+}
+
+/* ---- Visibility: hover, keyboard focus, or forced demo state ----------- */
+.shadow-tooltip:hover .shadow-tooltip__bubble,
+.shadow-tooltip:focus-within .shadow-tooltip__bubble,
+.shadow-tooltip.is-visible .shadow-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* =========================================================================
+   Demo / comparison variant: the WRONG way, using box-shadow.
+   Same offset/blur tokens, but cast from the rectangular border-box.
+   Notice: the arrow has no shadow and the bubble's shadow cuts a straight
+   line across the arrow's base.
+   ========================================================================= */
+.shadow-tooltip--boxshadow .shadow-tooltip__bubble {
+  filter: none;
+  box-shadow: var(--st-shadow-offset-x) var(--st-shadow-offset-y)
+    var(--st-shadow-blur) var(--st-shadow-color);
+}
